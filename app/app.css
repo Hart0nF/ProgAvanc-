@@ -1,0 +1,795 @@
+body{
+  background-color: #fff;
+}
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #8CC7B5;
+  color: white;
+  padding: 1rem;
+}
+
+.header img {
+  height: 5rem;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.header span {
+  color: #005fa3;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 5rem;
+  background: #8CC7B5;
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-top: 0.125rem solid white; 
+  color: #000;
+}
+
+.navbar a {
+  flex: 1;
+  max-width: 7.5rem; 
+  padding: 0.5rem 0.5rem;
+  border: 0.125rem solid black; 
+  border-radius: 0.625rem; 
+  background: white;
+  cursor: pointer;
+  text-align: center;
+}
+
+.navbar a:hover {
+  transition: background 0.6s ease;
+  background: #8CC7B5;
+  color: white;
+  border: 0.125rem solid white;
+}
+
+.navbar a.active-link {
+  background: #8CC7B5;
+  color: white;
+  border-color: white;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 0.35rem;
+  background: #ccc;
+  
+}
+/*--------------------------------Composant---------------------------------*/
+/* ========================= */
+/* SECTION Liste de Chambre  */
+/* ========================= */
+.rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 90%;
+  margin: 0 auto;
+  margin-bottom: 1em;
+  margin-top: 1em;
+}
+
+.room-card {
+  display: flex;
+  border: 0.125rem solid black; 
+  background: #fff;
+  box-shadow: 0.175em 0.175em 0.175em #000;
+  transition: all 0.4s ease;
+  color: #000;
+}
+
+.room-card:hover {
+  transform: scale(1.03);
+  background-color: #8CC7B5;
+  color: white;
+}
+
+.room-img {
+  flex: 1;
+  border-right: 0.125rem solid black; 
+}
+
+.room-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.room-info {
+  flex: 4;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colonnes */
+  grid-template-rows: repeat(2, auto);   /* 4 rangées */
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ========================= */
+/* SECTION Reservation  */
+/* ========================= */
+
+.reservation-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.reservation-controls button {
+  padding: 0.6rem 1.2rem;
+  border: 0.125rem solid #205FA3; 
+  border-radius: 1em;
+  background: #205FA3;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.reservation-controls button:hover {
+  background: white;
+  color: #205FA3;
+}
+
+/* CARD GLOBALE */
+.reservation-item {
+  width: 90%;
+  margin: 2rem auto;
+  border: 4px solid black;
+  border-radius: 2.5rem;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0.25rem 0.25rem 0.25rem #000;
+  /* IMPORTANT : enlever la hauteur fixe */
+  height: auto;
+}
+
+/* IMAGE À GAUCHE */
+.reservation-img {
+  width: 40%;
+  height: 18rem;        /* ← augmente la hauteur */
+  object-fit: cover;
+  float: left;
+  border-right: 4px solid black;
+}
+
+/* PARTIE INFO À DROITE */
+.reservation-info {
+  width: 60%;
+  float: left;
+  padding-top: 2rem;
+  padding-left: 6rem;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  /* POUR QUE LE TEXTE SOIT VISIBLE */
+  color: black;
+  font-size: larger;
+}
+
+/* FORMULAIRE GLOBAL */
+.reservation-form {
+  clear: both;
+  padding: 1rem 1.5rem;
+  background: #86C5B9;
+  border-top: 4px solid black;
+  
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 1rem;
+}
+
+/* INPUTS GÉNÉRAUX */
+.reservation-form input {
+  border: black solid 0.1rem;
+  border-radius: 0.5rem;
+  padding: 0.3rem;
+  font-size: 1rem;
+}
+
+/* ✅ LIGNE 1 (Nom + Prénom) */
+.ligne-nom-prenom {
+  display: flex;
+  gap: 1rem;
+  width: 99%;
+}
+
+.input-half {
+  width: 50%;
+  border: black solid 0.1rem;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  box-sizing: border-box;
+}
+
+
+/* ✅ LIGNE 2 (Checkin + Checkout) */
+.Ligne2 {
+  width: 99.5%;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.Ligne2 input {
+  width: 42.1%;
+}
+
+.Ligne2 label {
+  font-weight: bold;
+}
+
+/* ✅ LIGNE 3 (Téléphone + Email + Bouton) */
+.Ligne3 {
+  width: 99.5%;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.Ligne3 input {
+  width: 43%;
+}
+
+.Ligne3 p{
+  text-align: center;
+  border: #fff solid;
+  border-radius: 0.4rem;
+  background-color: #86C5B9;
+}
+
+/* ✅ Bouton */
+.reservation-form button {
+  background-color: #fff;
+  color: #86C5B9;
+  padding: 0.4rem 1rem;
+  border-radius: 0.8rem;
+  border: #86C5B9 solid 0.1rem;
+  transition: background 0.2s ease;
+  cursor: pointer;
+  width: 14%;
+}
+
+.reservation-form button:hover {
+  background-color: #86C5B9;
+  color: white;
+  border: #fff solid 0.1rem;
+}
+
+
+/* ======================= */
+/* SECTION Client          */
+/* ======================= */
+.client-container {
+  display: flex;
+  width: 90%;
+  height: 23.75em;
+  margin: 2rem 2rem 3.7rem 5rem ;
+  border: 0.22em solid white;
+  border-radius: 2rem;
+  background-color: #86C5B9;
+  color: white;
+}
+
+.ID{
+  font-size:medium;
+}
+
+.client-Gauche {
+  width: 30%;
+  border-right: 0.125rem solid white; 
+  padding-left: 1.25rem; 
+  display: flex;
+  flex-direction: column;
+  font-size: 1.2rem;
+}
+
+.client-Gauche p {
+  border-bottom: 0.1em solid white;
+  width: 90%;
+  margin-top: 1.9rem;
+}
+
+.client-Gauche p strong{
+  color: #23534f;
+}
+
+.client-Droite {
+  width: 70%;
+  margin-top: 1.25rem; 
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.client-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  margin-bottom: 1rem;
+}
+
+.client-buttons button {
+  padding: 0.5rem 0.9375rem; 
+  border: 0.125rem solid white; 
+  background: white;
+  color: #8CC7B5;
+  border-radius: 1rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.client-buttons button:hover {
+  transition: background 0.6s ease;
+  background: #205FA3;
+  color: white;
+}
+
+.fidelite {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.fidelite img {
+  margin-left: 1.8rem ;
+  max-width: auto;
+  height: auto;
+}
+
+.modifier{
+    padding: 0.5rem 0.9375rem; 
+    border: 0.125rem solid white; 
+    background: white;
+    color: #8CC7B5;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.modifier:hover{
+  transition: background 0.6s ease;
+  background: #205FA3;
+  color: white;
+}
+
+/* ======================= */
+/* SECTION MODIFICATION */
+/* ======================= */
+
+.edit-container {
+  max-width: 28.1rem;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 3px solid #1d1d1d;
+  box-shadow: 6px 6px 0px #000;
+  font-family: Arial, sans-serif;
+}
+
+.edit-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #86C5B9;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.edit-input {
+  padding: 0.7rem 1rem;
+  border: 2px solid #000;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+  transition: 0.2s;
+  color: #000;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #86C5B9;
+  background: #f4fffd;
+}
+
+.edit-button {
+  padding: 0.8rem;
+  border-radius: 0.8rem;
+  border: 2px solid #1d1d1d;
+  background: #86C5B9;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-button:hover {
+  background: white;
+  color: #86C5B9;
+}
+
+/* ======================= */
+/* SECTION ADMINISTRATION  */
+/* ======================= */
+.admin-container {
+  width: 90%;
+  min-height: 26.9rem;
+  margin: 1.25rem auto; 
+  border: 0.3em solid #8CC7B5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #444;
+  font-weight: bolder;
+}
+
+.admin-container h2{
+  font-size:x-large;
+}
+
+.btn-supprimer:hover{
+  background-color: #b42a1c;
+}
+
+.admin-content {
+  display: flex;
+  justify-content: space-between;
+  width: 95.8%;
+  padding-left: 0rem;
+  padding-bottom: 1rem; 
+  box-sizing: border-box;
+}
+
+.admin-Gauche {
+  flex: 1;
+  font-size: 1.2rem;
+}
+
+/* Conteneur horizontal des cartes */
+.admin-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Une carte de réservation */
+.admin-card {
+  width: 19.2rem;
+  background: white;
+  border: 2px solid #8CC7B5;
+  border-radius: 1rem;
+  padding: 1rem 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  font-size: 1rem;
+}
+
+/* Nom du client */
+.admin-card strong {
+  font-size: 1.2rem;
+  color: #23534f;
+}
+
+.admin-block {
+  flex: 0 0 50%;
+  text-align: center;
+  border-left: 0.2em solid #8CC7B5;
+  padding-left: 2em;
+}
+
+.btn-supprimer {
+  margin-left: 1.3rem;
+  padding: 0.2rem 0.5rem;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+/* ======================= */
+/*     SECTION MOBILE      */
+/* ======================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* ✅ 2 par rangée */
+    gap: 1rem;
+    padding: 1.5rem;
+    place-items: center;
+    position: static;
+  }
+
+  .navbar a {
+    width: 100%;
+    text-align: center;
+  }
+
+    .room-card {
+    display: flex;
+    flex-direction: column; /* ✅ Image en haut */
+    align-items: center;
+  }
+
+  .room-img img {
+    width: 100%;
+    height: auto;
+    
+    object-fit: cover;
+  }
+
+  .room-info {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes */
+    grid-template-rows: repeat(4, auto);   /* 4 rangées */
+    gap: 0.5rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .room-info .label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  .room-info .value {
+    font-size: 0.9rem;
+  }
+
+   .reservation-item {
+    width: 95%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    margin-left: 0.6rem ;
+    margin-top: 2rem;
+    padding: 0;
+  }
+
+  /* ✅ Image en haut, pleine largeur */
+  .reservation-img {
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+    border-right: none;
+    border-bottom: 4px solid black;
+    border-radius: 1.5rem 1.5rem 0 0;
+    margin: 0;
+    display: block;
+  }
+
+  /* ✅ Infos au milieu, en 2 colonnes */
+  .reservation-info {
+    width: 100%;
+    float: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    padding: 1.2rem;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .reservation-info-block strong {
+    font-size: 1rem;
+    display: block;
+    color: #000;
+  }
+
+  .reservation-info-block p {
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+  }
+
+  /* ✅ Formulaire façon app mobile */
+  .reservation-form {
+    background: #86C5B9;
+    width: 100%;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    border-top: 4px solid black;
+  }
+
+  .reservation-form input {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.3rem;
+    border-radius: 0.6rem;
+    border: 2px solid black;
+  }
+
+  .Ligne2,
+  .Ligne3 {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    width: 100%;
+  }
+
+  /* ✅ Le texte du total */
+  .reservation-form p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  /* ✅ Gros bouton CTA */
+  .reservation-form button {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    background: #fff;
+    border-radius: 0.8rem;
+    border: 2px solid black;
+    font-weight: bold;
+    color: #000;
+    transition: 0.2s;
+  }
+
+  .reservation-form button:hover {
+    background: black;
+    color: white;
+  }
+
+  .client-container {
+    margin: 0;
+    width: 100%;
+    border-radius: 1.4rem;
+  }
+
+  .client-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: center;
+    color: #004b49;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ✅ Carte infos client */
+  .client-Gauche {
+    font-size: 0.85rem;
+    padding-left: 0;
+    width: 40%;
+  }
+
+  .client-Gauche p {
+    margin: 0.4rem 0;
+    margin-top: 1.3rem;
+    padding-left: 0.4rem;
+  }
+
+  .client-Gauche .ID {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    padding-left:1.25rem ;
+  }
+
+  .client-Gauche .email{
+    font-size: x-small;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .client-Gauche .telephone, .creation{
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ✅ Boutons navigation */
+  .client-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    width: 90%;
+  }
+
+  .client-buttons button {
+    flex: 1;
+    padding: 0.8rem 0;
+    border-radius: 10px;
+    background: #004b49;
+    color: white;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* ✅ Réservations */
+  .client-reservations {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+
+  .client-reservations h3 {
+    text-align: center;
+    margin-bottom: 0.8rem;
+  }
+
+  
+
+  .reservation-item:last-child {
+    border-bottom: none;
+  }
+
+  /* ✅ Badge */
+  .fidelite {
+    text-align: center;
+  }
+
+  .badge {
+    width: 80px;
+    margin-top: 0.5rem;
+  }
+
+  /* ✅ Bouton Modifier */
+  .modifier {
+    width: 50%;
+    padding: 1rem;
+    background: #2fa3a0;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 0.7rem;
+  }
+
+  .edit-container{
+    width: 24rem;
+  }
+
+  /* ADMIN */
+  .admin-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .admin-card {
+    width: 100%;
+  }
+
+  .admin-Gauche p strong{
+    margin-left: 3rem;
+  }
+}
